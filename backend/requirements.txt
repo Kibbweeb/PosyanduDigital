@@ -1,0 +1,21 @@
+# Inti API (dipakai saat server berjalan)
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+httpx==0.28.1
+
+# Model ML (versi scikit-learn HARUS sama dengan saat model dilatih)
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+
+# Supabase dan autentikasi
+supabase==2.34.1
+PyJWT[crypto]==2.15.1
+cryptography==50.0.2
+
+# Hanya jika model yang tersimpan adalah XGBClassifier (lepas komentar):
+xgboost==3.4.1
