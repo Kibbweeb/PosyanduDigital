@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root {
+@theme {
   /* Primary */
   --color-primary: #15803D;
   --color-primary-hover: #166534;
