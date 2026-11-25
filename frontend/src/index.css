@@ -1,1 +1,27 @@
 @import "tailwindcss";
+
+:root {
+  /* Primary */
+  --color-primary: #15803D;
+  --color-primary-hover: #166534;
+  --color-primary-light: #DCFCE7;
+
+  /* Background & Surface */
+  --color-background: #F7FBF8;
+  --color-surface: #FFFFFF;
+  --color-border: #E5E7EB;
+
+  /* Typography */
+  --color-text: #1F2937;
+  --color-text-muted: #6B7280;
+
+  /* Accent */
+  --color-accent: #D97706;
+  --color-info: #2563EB;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-danger: #B91C1C;
+
+  /* Milestone Accent */
+  --color-milestone: #7C3AED;
+}
