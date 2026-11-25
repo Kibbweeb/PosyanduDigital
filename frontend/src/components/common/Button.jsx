@@ -10,6 +10,10 @@ export default function Button({
 }) {
   const variants = {
     primary: "bg-primary text-white hover:bg-primary-hover",
+    secondary: "bg-primary-light text-primary hover:bg-primary-light/70",
+    outline: "border border-border bg-surface text-text hover:bg-background",
+    danger: "bg-danger text-white hover:bg-danger/90",
+    ghost: "text-text-muted hover:bg-primary-light hover:text-primary",
   };
 
   const sizes = {

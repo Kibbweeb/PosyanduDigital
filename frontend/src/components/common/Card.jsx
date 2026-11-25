@@ -7,7 +7,7 @@ export default function Card({
   ...props
 }) {
   const variants = {
-    default: "bg-surface border-2 border-gray-300",
+    default: "bg-surface border border-border",
   };
 
   const paddings = {
@@ -19,7 +19,7 @@ export default function Card({
 
   return (
     <div
-      className={`rounded-lg shadow-lg transition-all duration-300 ${variants[variant]} ${paddings[padding]} ${
+      className={`rounded-lg shadow-sm transition-all duration-300 ${variants[variant]} ${paddings[padding]} ${
         hoverable ? "transition hover:border-primary hover:translate-y-1" : ""
       } ${className}`}
       {...props}
