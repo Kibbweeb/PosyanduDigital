@@ -1,8 +1,19 @@
+import HeroSection from '../../components/landing/HeroSection'
+import AboutSection from '../../components/landing/AboutSection'
+import FeatureSection from '../../components/landing/FeatureSection'
+import HowItWorksSection from '../../components/landing/HowItWorksSection'
+import InfoSection from '../../components/landing/InfoSection'
+import CTASection from '../../components/landing/CTASection'
+
 export default function Landing() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-20 text-center">
-      <h1 className="text-3xl font-bold text-primary">Landing Page</h1>
-      <p className="mt-2 text-text-muted">Section akan ditambahkan berikutnya.</p>
-    </div>
+    <>
+      <HeroSection />
+      <AboutSection />
+      <FeatureSection />
+      <HowItWorksSection />
+      <InfoSection />
+      <CTASection />
+    </>
   )
 }
