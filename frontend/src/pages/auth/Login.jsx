@@ -72,7 +72,7 @@ export default function Login() {
           error={errors.password?.message}
         />
 
-        <Button type="submit" fullWidth size="lg" loading={isSubmitting}>
+        <Button type="submit" fullWidth size="sm" loading={isSubmitting}>
           Masuk
         </Button>
       </form>

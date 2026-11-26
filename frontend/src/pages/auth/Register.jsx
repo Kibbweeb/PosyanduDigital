@@ -131,7 +131,7 @@ export default function Register() {
           error={errors.confirmPassword?.message}
         />
 
-        <Button type="submit" fullWidth size="lg" loading={isSubmitting}>
+        <Button type="submit" fullWidth size="sm" loading={isSubmitting}>
           Daftar
         </Button>
       </form>
