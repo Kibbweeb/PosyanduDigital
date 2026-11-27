@@ -25,7 +25,7 @@ export default function Button({
 
   return (
     <button
-      className={`rounded-md font-semibold text-sm lg:text-base cursor-pointer hover:translate-y-1 transition duration-300 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`rounded-md font-semibold text-sm lg:text-base cursor-pointer hover:translate-y-0.5 transition duration-300 ${variants[variant]} ${sizes[size]} ${className}`}
       disabled={loading}
       {...props}
     >
