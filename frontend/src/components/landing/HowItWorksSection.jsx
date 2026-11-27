@@ -7,23 +7,23 @@ const steps = [
 
 export default function HowItWorksSection() {
   return (
-    <section id="cara-kerja" className="scroll-mt-20 bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-primary">Cara Kerja</p>
-          <h2 className="mt-1 text-2xl md:text-3xl font-bold text-text">
+    <section id="cara-kerja" className="scroll-mt-16 bg-surface">
+      <div className="mx-auto lg:px-32 px-6 py-8 md:px-10 lg:py-12">
+        <div className="">
+          <p className="text-xs font-semibold text-primary md:text-sm">Cara Kerja</p>
+          <h2 className="mt-1 text-xl lg:text-3xl font-bold text-text">
             Mulai dalam empat langkah mudah
           </h2>
         </div>
 
-        <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-4 grid gap-6 lg:mt-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <li key={s.title} className="relative">
+            <li key={s.title} className="relative flex flex-col items-center">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white font-bold">
                 {i + 1}
               </span>
-              <h3 className="mt-3 font-semibold text-text">{s.title}</h3>
-              <p className="mt-1 text-sm text-text-muted">{s.text}</p>
+              <h3 className="mt-3 text-base font-semibold text-text lg:text-lg">{s.title}</h3>
+              <p className="mt-1 text-xs text-text-muted text-center lg:text-sm">{s.text}</p>
             </li>
           ))}
         </ol>
