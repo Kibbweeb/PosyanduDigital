@@ -23,18 +23,18 @@ const articles = [
 
 export default function InfoSection() {
   return (
-    <section id="informasi" className="scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-primary">Informasi</p>
-          <h2 className="mt-1 text-2xl md:text-3xl font-bold text-text">
+    <section id="informasi" className="scroll-mt-16">
+      <div className="mx-auto lg:px-32 px-6 py-8 md:px-10 lg:py-12">
+        <div className="">
+          <p className="text-xs font-semibold text-primary md:text-sm">Informasi</p>
+          <h2 className="mt-1 text-xl lg:text-3xl font-bold text-text">
             Tips singkat untuk tumbuh kembang anak
           </h2>
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid gap-4 lg:mt-6 md:grid-cols-3">
           {articles.map(({ icon: Icon, tag, title, text }) => (
-            <article key={title} className="rounded-2xl border border-border bg-surface overflow-hidden">
+            <article key={title} className="rounded-2xl border border-border bg-surface overflow-hidden hover:-translate-y-0.5 hover:shadow-md transition-all duration-150">
               <div className="flex h-28 items-center justify-center bg-primary-light text-primary">
                 <Icon size={40} />
               </div>
@@ -42,8 +42,8 @@ export default function InfoSection() {
                 <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-amber-800">
                   {tag}
                 </span>
-                <h3 className="mt-3 font-semibold text-text">{title}</h3>
-                <p className="mt-1 text-sm text-text-muted">{text}</p>
+                <h3 className="mt-3 text-base font-semibold text-text lg:text-lg">{title}</h3>
+                <p className="mt-1 text-xs text-text-muted lg:text-sm">{text}</p>
               </div>
             </article>
           ))}

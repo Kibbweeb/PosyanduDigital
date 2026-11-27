@@ -14,6 +14,7 @@ export default function Button({
     outline: "border border-border bg-surface text-text hover:bg-background",
     danger: "bg-danger text-white hover:bg-danger/90",
     ghost: "text-text-muted hover:bg-primary-light hover:text-primary",
+    accent: "bg-accent",
   };
 
   const sizes = {
@@ -25,7 +26,7 @@ export default function Button({
 
   return (
     <button
-      className={`rounded-md font-semibold text-sm lg:text-base cursor-pointer hover:translate-y-1 transition duration-300 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`rounded-lg font-semibold text-sm lg:text-base cursor-pointer hover:translate-y-0.5 transition duration-300 ${variants[variant]} ${sizes[size]} ${className}`}
       disabled={loading}
       {...props}
     >

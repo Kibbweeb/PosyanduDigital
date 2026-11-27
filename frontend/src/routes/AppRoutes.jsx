@@ -5,28 +5,28 @@ import DashboardLayout from "../components/layout/DashboardLayout";
 import PublicRoute from './PublicRoute'
 import PublicLayout from '../components/layout/PublicLayout'
 import Landing from '../pages/public/Landing'
-import RequireChild from "./RequireChild";
-import ChildOnboarding from "../pages/user/ChildOnboarding";
+// import RequireChild from "./RequireChild";
+// import ChildOnboarding from "../pages/user/ChildOnboarding";
 
-import Login from "../pages/auth/Login";
-import Register from "../pages/auth/Register";
-import NotFound from "../pages/NotFound";
+// import Login from "../pages/auth/Login";
+// import Register from "../pages/auth/Register";
+// import NotFound from "../pages/NotFound";
 
-import UserDashboard from "../pages/user/Dashboard";
-import Growth from "../pages/user/Growth";
-import Milestone from "../pages/user/Milestone";
-import Immunization from "../pages/user/Immunization";
-import ChildProfile from "../pages/user/ChildProfile";
+// import UserDashboard from "../pages/user/Dashboard";
+// import Growth from "../pages/user/Growth";
+// import Milestone from "../pages/user/Milestone";
+// import Immunization from "../pages/user/Immunization";
+// import ChildProfile from "../pages/user/ChildProfile";
 
-import PuskesmasDashboard from "../pages/puskesmas/Dashboard";
-import MonitoringGrowth from "../pages/puskesmas/MonitoringGrowth";
-import ImmunizationManage from "../pages/puskesmas/ImmunizationManage";
-import Information from "../pages/puskesmas/Information";
+// import PuskesmasDashboard from "../pages/puskesmas/Dashboard";
+// import MonitoringGrowth from "../pages/puskesmas/MonitoringGrowth";
+// import ImmunizationManage from "../pages/puskesmas/ImmunizationManage";
+// import Information from "../pages/puskesmas/Information";
 
-import AdminDashboard from "../pages/admin/Dashboard";
-import ManageUsers from "../pages/admin/ManageUsers";
-import ManagePuskesmas from "../pages/admin/ManagePuskesmas";
-import ManageContent from "../pages/admin/ManageContent";
+// import AdminDashboard from "../pages/admin/Dashboard";
+// import ManageUsers from "../pages/admin/ManageUsers";
+// import ManagePuskesmas from "../pages/admin/ManagePuskesmas";
+// import ManageContent from "../pages/admin/ManageContent";
 
 export default function AppRoutes() {
   return (
@@ -35,11 +35,11 @@ export default function AppRoutes() {
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Landing />} />
         </Route>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} /> 
+        {/* <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />  */}
       </Route>
 
-    <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
+    {/* <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
         <Route path="/user" element={<DashboardLayout />}>
           <Route index element={<UserDashboard />} />
           <Route path="growth" element={<Growth />} />
@@ -77,7 +77,7 @@ export default function AppRoutes() {
         </Route>
       </Route> 
 
-      <Route path="*" element={<NotFound />} />
+      <Route path="*" element={<NotFound />} /> */}
     </Routes>
   );
 }
