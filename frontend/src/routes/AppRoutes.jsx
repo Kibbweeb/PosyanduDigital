@@ -13,7 +13,7 @@ import Register from "../pages/auth/Register";
 import NotFound from "../pages/NotFound";
 
 import UserDashboard from "../pages/user/Dashboard";
-// import Growth from "../pages/user/Growth";
+import Growth from "../pages/user/Growth";
 // import Milestone from "../pages/user/Milestone";
 // import Immunization from "../pages/user/Immunization";
 // import ChildProfile from "../pages/user/ChildProfile";
@@ -42,8 +42,8 @@ export default function AppRoutes() {
     <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
         <Route path="/user" element={<DashboardLayout />}>
           <Route index element={<UserDashboard />} />
-          {/* <Route path="growth" element={<Growth />} />
-          <Route path="milestone" element={<Milestone />} />
+          <Route path="growth" element={<Growth />} />
+          {/* <Route path="milestone" element={<Milestone />} />
           <Route path="immunization" element={<Immunization />} />
           <Route path="child" element={<ChildOnboarding />} /> */}
         </Route>
@@ -51,8 +51,8 @@ export default function AppRoutes() {
         <Route element={<RequireChild />}>
           <Route path="/user" element={<DashboardLayout />}>
             <Route index element={<UserDashboard />} />
-            {/* <Route path="growth" element={<Growth />} />
-            <Route path="milestone" element={<Milestone />} />
+            <Route path="growth" element={<Growth />} />
+            {/* <Route path="milestone" element={<Milestone />} />
             <Route path="immunization" element={<Immunization />} />
             <Route path="child" element={<ChildProfile />} /> */}
           </Route>
