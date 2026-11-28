@@ -5,14 +5,14 @@ import DashboardLayout from "../components/layout/DashboardLayout";
 import PublicRoute from './PublicRoute'
 import PublicLayout from '../components/layout/PublicLayout'
 import Landing from '../pages/public/Landing'
-// import RequireChild from "./RequireChild";
+import RequireChild from "./RequireChild";
 // import ChildOnboarding from "../pages/user/ChildOnboarding";
 
-// import Login from "../pages/auth/Login";
-// import Register from "../pages/auth/Register";
-// import NotFound from "../pages/NotFound";
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
+import NotFound from "../pages/NotFound";
 
-// import UserDashboard from "../pages/user/Dashboard";
+import UserDashboard from "../pages/user/Dashboard";
 // import Growth from "../pages/user/Growth";
 // import Milestone from "../pages/user/Milestone";
 // import Immunization from "../pages/user/Immunization";
@@ -35,30 +35,30 @@ export default function AppRoutes() {
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Landing />} />
         </Route>
-        {/* <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />  */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />  
       </Route>
 
-    {/* <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
+    <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
         <Route path="/user" element={<DashboardLayout />}>
           <Route index element={<UserDashboard />} />
-          <Route path="growth" element={<Growth />} />
+          {/* <Route path="growth" element={<Growth />} />
           <Route path="milestone" element={<Milestone />} />
           <Route path="immunization" element={<Immunization />} />
-          <Route path="child" element={<ChildOnboarding />} />
+          <Route path="child" element={<ChildOnboarding />} /> */}
         </Route>
 
         <Route element={<RequireChild />}>
           <Route path="/user" element={<DashboardLayout />}>
             <Route index element={<UserDashboard />} />
-            <Route path="growth" element={<Growth />} />
+            {/* <Route path="growth" element={<Growth />} />
             <Route path="milestone" element={<Milestone />} />
             <Route path="immunization" element={<Immunization />} />
-            <Route path="child" element={<ChildProfile />} />
+            <Route path="child" element={<ChildProfile />} /> */}
           </Route>
         </Route>
       </Route>
-
+{/* 
       <Route element={<ProtectedRoute allowedRoles={["puskesmas"]} />}>
         <Route path="/puskesmas" element={<DashboardLayout />}>
           <Route index element={<PuskesmasDashboard />} />
@@ -75,9 +75,9 @@ export default function AppRoutes() {
           <Route path="puskesmas" element={<ManagePuskesmas />} />
           <Route path="content" element={<ManageContent />} />
         </Route>
-      </Route> 
+      </Route>  */}
 
-      <Route path="*" element={<NotFound />} /> */}
+      <Route path="*" element={<NotFound />} /> 
     </Routes>
   );
 }
