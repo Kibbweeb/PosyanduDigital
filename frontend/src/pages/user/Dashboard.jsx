@@ -22,7 +22,7 @@ import { getLatestGrowth } from "../../services/growthService";
 import { getUpcomingImmunizations } from "../../services/immunizationService";
 import { calculateAgeMonths, formatAge } from "../../utils/calculateAge";
 import { getNextMilestone } from "../../utils/milestoneData";
-// import { STUNTING_STATUS } from '../../utils/constants'
+import { STUNTING_STATUS } from '../../utils/constants'
 
 const tips = [
   "Berikan ASI eksklusif pada 6 bulan pertama.",

@@ -1,6 +1,6 @@
 import { CheckCircle2, AlertTriangle, AlertOctagon, Info } from 'lucide-react'
 import Badge from '../common/Badge'
-// import { STUNTING_STATUS } from '../../utils/constants'
+import { STUNTING_STATUS } from '../../utils/constants'
 
 const content = {
   normal: {

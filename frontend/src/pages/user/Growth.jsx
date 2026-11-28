@@ -9,7 +9,7 @@ import StuntingResult from '../../components/growth/StuntingResult'
 import GrowthChart from '../../components/growth/GrowthChart'
 import { useChildren } from '../../hooks/useChildren'
 import { getGrowthHistory, addGrowth } from '../../services/growthService'
-// import { STUNTING_STATUS } from '../../utils/constants'
+import { STUNTING_STATUS } from '../../utils/constants'
 
 const columns = [
   {
