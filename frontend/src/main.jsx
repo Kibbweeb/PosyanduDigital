@@ -7,6 +7,13 @@ import App from "./App.jsx";
 import { AuthProvider } from "./context/AuthContext";
 import { ChildProvider } from "./context/ChildContext";
 
+import { seedDummyData, resetDummyData } from './utils/seedDummy'
+
+if (import.meta.env.DEV) {
+  seedDummyData()
+  window.resetDummyData = resetDummyData // untuk dipanggil dari Console
+}
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
