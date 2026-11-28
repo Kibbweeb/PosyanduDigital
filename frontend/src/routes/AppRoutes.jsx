@@ -15,7 +15,7 @@ import NotFound from "../pages/NotFound";
 import UserDashboard from "../pages/user/Dashboard";
 import Growth from "../pages/user/Growth";
 import Milestone from "../pages/user/Milestone";
-// import Immunization from "../pages/user/Immunization";
+import Immunization from "../pages/user/Immunization";
 // import ChildProfile from "../pages/user/ChildProfile";
 
 // import PuskesmasDashboard from "../pages/puskesmas/Dashboard";
@@ -44,8 +44,8 @@ export default function AppRoutes() {
           <Route index element={<UserDashboard />} />
           <Route path="growth" element={<Growth />} />
           <Route path="milestone" element={<Milestone />} />
-          {/* <Route path="immunization" element={<Immunization />} />
-          <Route path="child" element={<ChildOnboarding />} /> */}
+          <Route path="immunization" element={<Immunization />} />
+          {/* <Route path="child" element={<ChildOnboarding />} /> */}
         </Route>
 
         <Route element={<RequireChild />}>
@@ -53,8 +53,8 @@ export default function AppRoutes() {
             <Route index element={<UserDashboard />} />
             <Route path="growth" element={<Growth />} />
             <Route path="milestone" element={<Milestone />} />
-            {/* <Route path="immunization" element={<Immunization />} />
-            <Route path="child" element={<ChildProfile />} /> */}
+            <Route path="immunization" element={<Immunization />} />
+            {/* <Route path="child" element={<ChildProfile />} /> */}
           </Route>
         </Route>
       </Route>

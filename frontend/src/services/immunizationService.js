@@ -1,21 +1,42 @@
 // import api from './api'
+import { todayISO } from '../utils/formatDate'
 
 const USE_MOCK = true
+const KEY = 'mock_immunizations'
 
-function daysFromNow(n) {
-  const d = new Date()
-  d.setDate(d.getDate() + n)
-  return d.toISOString().split('T')[0]
+const read = () => JSON.parse(localStorage.getItem(KEY) || '[]')
+const write = (list) => localStorage.setItem(KEY, JSON.stringify(list))
+const sortByDate = (list) =>
+  [...list].sort((a, b) => `${a.date} ${a.time || ''}`.localeCompare(`${b.date} ${b.time || ''}`))
+
+// Semua jadwal, urut tanggal
+export async function getImmunizations() {
+  if (!USE_MOCK) {
+    const res = await api.get('/immunizations')
+    return res.data // [{ id, title, date, time, location, targetAge, note }]
+  }
+  return sortByDate(read())
 }
 
-// Jadwal dibuat puskesmas. Data di bawah hanya CONTOH untuk pengembangan.
+// Dipakai Dashboard
 export async function getUpcomingImmunizations() {
-  if (!USE_MOCK) {
-    const res = await api.get('/immunizations/upcoming')
-    return res.data // diharapkan: [{ id, title, date, location, note }]
-  }
-  return [
-    { id: 1, title: 'Imunisasi Campak', date: daysFromNow(5), location: 'Posyandu Melati', note: 'Bawa buku KIA' },
-    { id: 2, title: 'Imunisasi DPT-HB-Hib', date: daysFromNow(19), location: 'Puskesmas Contoh 1', note: '' },
-  ]
+  const list = await getImmunizations()
+  return list.filter((i) => i.date >= todayISO())
+}
+
+export async function createImmunization(data) {
+  if (!USE_MOCK) return (await api.post('/immunizations', data)).data
+  const item = { id: Date.now(), ...data }
+  write([...read(), item])
+  return item
+}
+
+export async function updateImmunization(id, data) {
+  if (!USE_MOCK) return (await api.put(`/immunizations/${id}`, data)).data
+  write(read().map((i) => (i.id === id ? { ...i, ...data } : i)))
+}
+
+export async function deleteImmunization(id) {
+  if (!USE_MOCK) return api.delete(`/immunizations/${id}`)
+  write(read().filter((i) => i.id !== id))
 }
