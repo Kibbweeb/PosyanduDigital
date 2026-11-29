@@ -96,3 +96,27 @@ export function seedInformationDummy() {
   ]))
   localStorage.setItem('dummy_info_v1', '1')
 }
+
+export function seedParentAccounts() {
+  if (localStorage.getItem('dummy_parents_v1')) return
+
+  const users = JSON.parse(localStorage.getItem('mock_users') || '[]')
+  const names = [...new Set(CHILDREN.map((c) => c.parent))]
+
+  names.forEach((name, i) => {
+    if (users.some((u) => u.name === name)) return
+    users.push({
+      id: 5000 + i,
+      name,
+      email: `${name.toLowerCase().replace(/\s+/g, '.')}@test.com`,
+      password: 'user12345',
+      phone: `0812345600${String(i).padStart(2, '0')}`,
+      address: 'Desa Contoh',
+      puskesmasId: String((i % 3) + 1),
+      role: 'user',
+    })
+  })
+
+  localStorage.setItem('mock_users', JSON.stringify(users))
+  localStorage.setItem('dummy_parents_v1', '1')
+}

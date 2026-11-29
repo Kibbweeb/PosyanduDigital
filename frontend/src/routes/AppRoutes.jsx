@@ -25,7 +25,7 @@ import MonitoringDetail from '../pages/puskesmas/MonitoringDetail'
 import ImmunizationManage from "../pages/puskesmas/ImmunizationManage";
 import Information from "../pages/puskesmas/Information";
 
-// import AdminDashboard from "../pages/admin/Dashboard";
+import AdminDashboard from "../pages/admin/Dashboard";
 // import ManageUsers from "../pages/admin/ManageUsers";
 // import ManagePuskesmas from "../pages/admin/ManagePuskesmas";
 // import ManageContent from "../pages/admin/ManageContent";
@@ -73,14 +73,14 @@ export default function AppRoutes() {
         </Route>
       </Route>
 
-      {/* <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+      <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
         <Route path="/admin" element={<DashboardLayout />}>
           <Route index element={<AdminDashboard />} />
-          <Route path="users" element={<ManageUsers />} />
+          {/* <Route path="users" element={<ManageUsers />} />
           <Route path="puskesmas" element={<ManagePuskesmas />} />
-          <Route path="content" element={<ManageContent />} />
+          <Route path="content" element={<ManageContent />} /> */}
         </Route>
-      </Route>  */}
+      </Route> 
 
       <Route path="*" element={<NotFound />} /> 
     </Routes>

@@ -8,11 +8,12 @@ import { AuthProvider } from "./context/AuthContext";
 import { ChildProvider } from "./context/ChildContext";
 
 import { seedDummyData, resetDummyData } from './utils/seedDummy'
-import { seedPuskesmasDummy, resetPuskesmasDummy, seedInformationDummy } from './utils/seedPuskesmasDummy'
+import { seedPuskesmasDummy, resetPuskesmasDummy, seedInformationDummy, seedParentAccounts } from './utils/seedPuskesmasDummy'
 
 if (import.meta.env.DEV) {
   seedDummyData()
   seedPuskesmasDummy()
+  seedParentAccounts()
   seedInformationDummy()
   window.resetDummyData = resetDummyData
   window.resetPuskesmasDummy = resetPuskesmasDummy
