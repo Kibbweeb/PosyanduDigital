@@ -36,3 +36,12 @@ export const STORAGE_KEYS = {
 
 // ---------- Badge milestone ----------
 export const MILESTONE_BADGE = 'milestone' // dipakai sebagai <Badge variant="milestone">
+
+// ---------- Kategori informasi ----------
+export const INFO_CATEGORIES = {
+  gizi: { label: 'Gizi', variant: 'success' },
+  asi: { label: 'ASI & MPASI', variant: 'info' },
+  kebersihan: { label: 'Kebersihan', variant: 'neutral' },
+  imunisasi: { label: 'Imunisasi', variant: 'milestone' },
+  pengumuman: { label: 'Pengumuman', variant: 'warning' },
+}

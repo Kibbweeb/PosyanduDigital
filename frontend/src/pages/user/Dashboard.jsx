@@ -22,7 +22,7 @@ import { getLatestGrowth } from "../../services/growthService";
 import { getUpcomingImmunizations } from "../../services/immunizationService";
 import { calculateAgeMonths, formatAge } from "../../utils/calculateAge";
 import { getNextMilestone } from "../../utils/milestoneData";
-import { STUNTING_STATUS } from '../../utils/constants'
+import { STUNTING_STATUS } from "../../utils/constants";
 
 const tips = [
   "Berikan ASI eksklusif pada 6 bulan pertama.",
@@ -119,6 +119,12 @@ export default function UserDashboard() {
           {selectedChild.gender === "L" ? "Laki-laki" : "Perempuan"} ·{" "}
           {formatAge(ageMonths)}
         </p>
+        <Link
+          to="/user/child"
+          className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-white underline underline-offset-2 hover:text-white/80"
+        >
+          Kelola data anak <ArrowRight size={14} />
+        </Link>
       </div>
 
       {/* Status pertumbuhan */}

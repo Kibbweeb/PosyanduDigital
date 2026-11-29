@@ -1,6 +1,6 @@
 import {
   Home, Activity, Baby, Syringe, Users, Building2,
-  FileText, Megaphone, UserRound,
+  FileText, Megaphone, UserRound, Newspaper
 } from 'lucide-react'
 
 export const menuByRole = {
@@ -9,7 +9,8 @@ export const menuByRole = {
     { label: 'Pertumbuhan', shortLabel: 'Tumbuh', path: '/user/growth', icon: Activity },
     { label: 'Milestone', shortLabel: 'Milestone', path: '/user/milestone', icon: Baby },
     { label: 'Imunisasi', shortLabel: 'Imunisasi', path: '/user/immunization', icon: Syringe },
-    { label: 'Profil Anak', shortLabel: 'Anak', path: '/user/child', icon: UserRound },
+    { label: 'Informasi', shortLabel: 'Info', path: '/user/information', icon: Newspaper },
+    { label: 'Profil Anak', path: '/user/child', icon: UserRound, desktopOnly: true },
   ],
   puskesmas: [
     { label: 'Beranda', shortLabel: 'Beranda', path: '/puskesmas', icon: Home, end: true },

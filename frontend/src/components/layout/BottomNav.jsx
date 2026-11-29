@@ -4,7 +4,7 @@ import { menuByRole } from '../../routes/roleRoutes'
 
 export default function BottomNav() {
   const { user } = useAuth()
-  const menus = menuByRole[user.role] || []
+  const menus = (menuByRole[user.role] || []).filter((m) => !m.desktopOnly)
 
   return (
     <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border pb-[env(safe-area-inset-bottom)]">
