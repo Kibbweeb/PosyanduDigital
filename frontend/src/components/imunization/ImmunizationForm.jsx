@@ -1,38 +1,48 @@
-import { useForm } from 'react-hook-form'
-import Input from '../common/Input'
-import Button from '../common/Button'
-import { todayISO } from '../../utils/formatDate'
+import { useForm } from "react-hook-form";
+import Input from "../common/Input";
+import Button from "../common/Button";
+import { todayISO } from "../../utils/formatDate";
+import { useEffect, useState } from "react";
+import { getVaccineTypes } from "../../services/contentService";
 
-const VACCINES = [
-  'Hepatitis B',
-  'BCG',
-  'Polio',
-  'DPT-HB-Hib',
-  'Campak-Rubella',
-  'PCV',
-  'Rotavirus',
-  'Lainnya',
-]
+export default function ImmunizationForm({
+  onSubmit,
+  onCancel,
+  defaultValues,
+}) {
+  const [vaccines, setVaccines] = useState([]);
+  useEffect(() => {
+    getVaccineTypes({ onlyActive: true })
+      .then((list) => setVaccines(list.map((v) => v.name)))
+      .catch(() => setVaccines([]));
+  }, []);
 
-export default function ImmunizationForm({ onSubmit, onCancel, defaultValues }) {
-  const editing = Boolean(defaultValues)
+  const editing = Boolean(defaultValues);
+
+  const options =
+    defaultValues?.title && !vaccines.includes(defaultValues.title)
+      ? [defaultValues.title, ...vaccines]
+      : vaccines;
+
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: defaultValues || {} })
+  } = useForm({ defaultValues: defaultValues || {} });
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <Input
         label="Jenis Imunisasi"
         as="select"
-        {...register('title', { required: 'Pilih jenis imunisasi' })}
+        {...register("title", { required: "Pilih jenis imunisasi" })}
         error={errors.title?.message}
       >
         <option value="">-- Pilih --</option>
-        {VACCINES.map((v) => (
-          <option key={v} value={v}>{v}</option>
+        {options.map((v) => (
+          <option key={v} value={v}>
+            {v}
+          </option>
         ))}
       </Input>
 
@@ -41,23 +51,23 @@ export default function ImmunizationForm({ onSubmit, onCancel, defaultValues }) 
           label="Tanggal"
           type="date"
           min={editing ? undefined : todayISO()}
-          {...register('date', { required: 'Tanggal wajib diisi' })}
+          {...register("date", { required: "Tanggal wajib diisi" })}
           error={errors.date?.message}
         />
-        <Input label="Jam" type="time" {...register('time')} />
+        <Input label="Jam" type="time" {...register("time")} />
       </div>
 
       <Input
         label="Lokasi"
         placeholder="Contoh: Posyandu Melati, RW 03"
-        {...register('location', { required: 'Lokasi wajib diisi' })}
+        {...register("location", { required: "Lokasi wajib diisi" })}
         error={errors.location?.message}
       />
 
       <Input
         label="Usia Sasaran"
         placeholder="Contoh: Bayi 9 bulan"
-        {...register('targetAge')}
+        {...register("targetAge")}
       />
 
       <Input
@@ -65,15 +75,17 @@ export default function ImmunizationForm({ onSubmit, onCancel, defaultValues }) 
         as="textarea"
         rows={2}
         placeholder="Contoh: Bawa buku KIA"
-        {...register('note')}
+        {...register("note")}
       />
 
       <div className="flex justify-end gap-2 pt-1">
-        <Button variant="outline" onClick={onCancel}>Batal</Button>
+        <Button variant="outline" onClick={onCancel}>
+          Batal
+        </Button>
         <Button type="submit" loading={isSubmitting}>
-          {editing ? 'Simpan Perubahan' : 'Buat Jadwal'}
+          {editing ? "Simpan Perubahan" : "Buat Jadwal"}
         </Button>
       </div>
     </form>
-  )
+  );
 }

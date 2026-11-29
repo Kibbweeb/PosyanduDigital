@@ -28,7 +28,7 @@ import Information from "../pages/puskesmas/Information";
 import AdminDashboard from "../pages/admin/Dashboard";
 import ManageUsers from "../pages/admin/ManageUsers";
 import ManagePuskesmas from "../pages/admin/ManagePuskesmas";
-// import ManageContent from "../pages/admin/ManageContent";
+import ManageContent from "../pages/admin/ManageContent";
 
 export default function AppRoutes() {
   return (
@@ -78,7 +78,7 @@ export default function AppRoutes() {
           <Route index element={<AdminDashboard />} />
           <Route path="users" element={<ManageUsers />} />
           <Route path="puskesmas" element={<ManagePuskesmas />} />
-          {/* <Route path="content" element={<ManageContent />} /> */}
+          <Route path="content" element={<ManageContent />} />
         </Route>
       </Route> 
 
