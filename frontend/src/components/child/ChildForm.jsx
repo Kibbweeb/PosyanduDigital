@@ -19,7 +19,7 @@ const GENDERS = [
   { value: 'P', label: 'Perempuan', icon: Venus },
 ]
 
-export default function ChildForm({ onSubmit, onCancel, defaultValues }) {
+export default function ChildForm({ onSubmit, onCancel, defaultValues, bare = false }) {
   const editing = Boolean(defaultValues)
   const today = todayISO()
   const minDate = minBirthDate()
