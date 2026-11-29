@@ -1,4 +1,5 @@
 // import api from './api'
+import { getActivePuskesmas } from './puskesmasAdminService'
 
 const USE_MOCK = true // ubah ke false saat API back-end siap
 
@@ -62,14 +63,5 @@ export async function registerRequest(data) {
 
 // Daftar puskesmas untuk dropdown. Nanti: api.get('/puskesmas')
 export async function getPuskesmasList() {
-  if (!USE_MOCK) {
-    const res = await api.get('/puskesmas')
-    return res.data
-  }
-  await delay(300)
-  return [
-    { id: 1, name: 'Puskesmas Contoh 1' },
-    { id: 2, name: 'Puskesmas Contoh 2' },
-    { id: 3, name: 'Puskesmas Contoh 3' },
-  ]
+  return getActivePuskesmas()
 }
