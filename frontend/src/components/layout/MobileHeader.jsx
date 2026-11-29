@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LogOut, HeartPulse, UserRound } from "lucide-react";
+import { LogOut, HeartPulse, Baby, UserCog } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 
 export default function MobileHeader() {
@@ -18,13 +18,20 @@ export default function MobileHeader() {
       </div>
 
       <div className="flex items-center gap-1">
+        <Link
+          to={`/${user.role}/profile`}
+          aria-label="Profil akun"
+          className="rounded-lg p-2 text-text-muted hover:bg-primary-light hover:text-primary"
+        >
+          <UserCog size={20} />
+        </Link>
         {user.role === "user" && (
           <Link
             to="/user/child"
             aria-label="Profil anak"
-            className="rounded-lg p-2 text-text-muted hover:bg-primary-light hover:text-primary"
+            className="rounded-lg p-2 text-primary hover:bg-primary-light"
           >
-            <UserRound size={20} />
+            <Baby size={20} />
           </Link>
         )}
         <button

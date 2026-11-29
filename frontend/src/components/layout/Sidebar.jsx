@@ -1,11 +1,11 @@
-import { NavLink } from 'react-router-dom'
-import { LogOut, HeartPulse } from 'lucide-react'
-import { useAuth } from '../../hooks/useAuth'
-import { menuByRole } from '../../routes/roleRoutes'
+import { NavLink } from "react-router-dom";
+import { LogOut, HeartPulse, UserCog } from "lucide-react";
+import { useAuth } from "../../hooks/useAuth";
+import { menuByRole } from "../../routes/roleRoutes";
 
 export default function Sidebar() {
-  const { user, logout } = useAuth()
-  const menus = menuByRole[user.role] || []
+  const { user, logout } = useAuth();
+  const menus = menuByRole[user.role] || [];
 
   return (
     <aside className="hidden md:flex w-64 shrink-0 flex-col bg-surface border-r border-border p-4 sticky top-0 h-screen">
@@ -28,8 +28,8 @@ export default function Sidebar() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition ${
                 isActive
-                  ? 'bg-primary-light text-primary font-medium'
-                  : 'text-text-muted hover:bg-background hover:text-text'
+                  ? "bg-primary-light text-primary font-medium"
+                  : "text-text-muted hover:bg-background hover:text-text"
               }`
             }
           >
@@ -40,7 +40,19 @@ export default function Sidebar() {
       </nav>
 
       <div className="border-t border-border pt-4">
-        <p className="px-3 mb-2 text-sm font-medium text-text truncate">{user.name}</p>
+        <NavLink
+          to={`/${user.role}/profile`}
+          className={({ isActive }) =>
+            `mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition ${
+              isActive
+                ? "bg-primary-light font-medium text-primary"
+                : "text-text hover:bg-background"
+            }`
+          }
+        >
+          <UserCog size={18} />
+          <span className="truncate">{user.name}</span>
+        </NavLink>
         <button
           onClick={logout}
           className="w-full flex items-center gap-3 px-3 py-2 text-sm text-danger hover:bg-danger/10 rounded-lg"
@@ -50,5 +62,5 @@ export default function Sidebar() {
         </button>
       </div>
     </aside>
-  )
+  );
 }

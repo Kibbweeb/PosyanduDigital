@@ -29,7 +29,7 @@ export async function createUser(data) {
     throw new Error('Email sudah terdaftar')
   }
   const tempPassword = randomPassword()
-  const user = { id: Date.now(), isActive: true, ...data, password: tempPassword }
+  const user = { id: Date.now(), isActive: true, ...data, password: tempPassword, mustChangePassword: true }
   write([...users, user])
   return { user: strip(user), tempPassword }
 }
@@ -48,6 +48,6 @@ export async function resetPassword(id) {
   if (!USE_MOCK) return (await api.post(`/admin/users/${id}/reset-password`)).data
   await delay()
   const tempPassword = randomPassword()
-  write(read().map((u) => (u.id === id ? { ...u, password: tempPassword } : u)))
+  write(read().map((u) => (u.id === id ? { ...u, password: tempPassword, mustChangePassword: true } : u)))
   return { tempPassword }
 }

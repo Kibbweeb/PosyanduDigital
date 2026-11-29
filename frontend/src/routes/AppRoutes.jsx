@@ -10,6 +10,7 @@ import ChildOnboarding from "../pages/user/ChildOnboarding";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import NotFound from "../pages/NotFound";
+import Profile from "../pages/shared/Profile";
 
 import UserDashboard from "../pages/user/Dashboard";
 import Growth from "../pages/user/Growth";
@@ -52,6 +53,7 @@ export default function AppRoutes() {
             <Route path="immunization" element={<Immunization />} />
             <Route path="information" element={<UserInformation />} />
             <Route path="child" element={<ChildProfile />} />
+            <Route path="profile" element={<Profile />} />
           </Route>
         </Route>
       </Route>
@@ -63,6 +65,7 @@ export default function AppRoutes() {
           <Route path="monitoring/:childId" element={<MonitoringDetail />} />
           <Route path="immunization" element={<ImmunizationManage />} />
           <Route path="information" element={<Information />} />
+          <Route path="profile" element={<Profile />} />
         </Route>
       </Route>
 
@@ -72,6 +75,7 @@ export default function AppRoutes() {
           <Route path="users" element={<ManageUsers />} />
           <Route path="puskesmas" element={<ManagePuskesmas />} />
           <Route path="content" element={<ManageContent />} />
+          <Route path="profile" element={<Profile />} />
         </Route>
       </Route>
 

@@ -20,8 +20,14 @@ export function AuthProvider({ children }) {
     localStorage.removeItem('token')
   }
 
+  const updateUser = (patch) => {
+  const next = { ...user, ...patch }
+  setUser(next)
+  localStorage.setItem('user', JSON.stringify(next))
+}
+
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   )
