@@ -75,3 +75,66 @@ export async function getPuskesmasSummary() {
     attention,
   }
 }
+
+// ---------- Pantau Pertumbuhan ----------
+function readAllChildren() {
+  const out = []
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i)
+    if (!k.startsWith('children_')) continue
+    const parentName = k.slice('children_'.length)
+    JSON.parse(localStorage.getItem(k) || '[]').forEach((c) => out.push({ ...c, parentName }))
+  }
+  return out
+}
+
+const readHistory = (id) => JSON.parse(localStorage.getItem(`growth_${id}`) || '[]')
+
+// Daftar semua anak beserta pengukuran terakhirnya
+export async function getMonitoringList() {
+  if (!USE_MOCK) {
+    const res = await api.get('/puskesmas/children')
+    return res.data
+  }
+
+  return readAllChildren().map((c) => {
+    const history = readHistory(c.id)
+    const latest = history[history.length - 1] || null
+    return {
+      id: c.id,
+      name: c.name,
+      gender: c.gender,
+      birthDate: c.birthDate,
+      parentName: c.parentName,
+      ageMonths: calculateAgeMonths(c.birthDate),
+      status: latest?.status || null,
+      height: latest?.height ?? null,
+      weight: latest?.weight ?? null,
+      zScore: latest?.zScore ?? null,
+      lastDate: latest?.date || null,
+      daysSince: latest ? -daysUntil(latest.date) : null,
+    }
+  })
+}
+
+// Detail satu anak
+export async function getChildMonitoring(childId) {
+  if (!USE_MOCK) {
+    const res = await api.get(`/puskesmas/children/${childId}`)
+    return res.data // { child, parent: { name, phone, address }, history, milestoneCount }
+  }
+
+  const child = readAllChildren().find((c) => String(c.id) === String(childId))
+  if (!child) return null
+
+  const users = JSON.parse(localStorage.getItem('mock_users') || '[]')
+  const parent = users.find((u) => u.name === child.parentName) || {}
+  const milestones = JSON.parse(localStorage.getItem(`milestone_${child.id}`) || '{}')
+
+  return {
+    child,
+    parent: { name: child.parentName, phone: parent.phone || '', address: parent.address || '' },
+    history: readHistory(child.id),
+    milestoneCount: Object.keys(milestones).length,
+  }
+}
