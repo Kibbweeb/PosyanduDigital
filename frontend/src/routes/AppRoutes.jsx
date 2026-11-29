@@ -6,7 +6,7 @@ import PublicRoute from './PublicRoute'
 import PublicLayout from '../components/layout/PublicLayout'
 import Landing from '../pages/public/Landing'
 import RequireChild from "./RequireChild";
-// import ChildOnboarding from "../pages/user/ChildOnboarding";
+import ChildOnboarding from "../pages/user/ChildOnboarding";
 
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
@@ -48,7 +48,7 @@ export default function AppRoutes() {
           <Route path="milestone" element={<Milestone />} />
           <Route path="immunization" element={<Immunization />} />
           <Route path="information" element={<UserInformation />} />
-          {/* <Route path="child" element={<ChildOnboarding />} /> */}
+          <Route path="child" element={<ChildOnboarding />} />
         </Route>
 
         <Route element={<RequireChild />}>
