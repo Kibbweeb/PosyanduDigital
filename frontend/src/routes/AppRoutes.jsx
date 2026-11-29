@@ -18,7 +18,7 @@ import Milestone from "../pages/user/Milestone";
 import Immunization from "../pages/user/Immunization";
 // import ChildProfile from "../pages/user/ChildProfile";
 
-// import PuskesmasDashboard from "../pages/puskesmas/Dashboard";
+import PuskesmasDashboard from "../pages/puskesmas/Dashboard";
 // import MonitoringGrowth from "../pages/puskesmas/MonitoringGrowth";
 // import ImmunizationManage from "../pages/puskesmas/ImmunizationManage";
 // import Information from "../pages/puskesmas/Information";
@@ -58,17 +58,17 @@ export default function AppRoutes() {
           </Route>
         </Route>
       </Route>
-{/* 
+
       <Route element={<ProtectedRoute allowedRoles={["puskesmas"]} />}>
         <Route path="/puskesmas" element={<DashboardLayout />}>
           <Route index element={<PuskesmasDashboard />} />
-          <Route path="monitoring" element={<MonitoringGrowth />} />
+          {/* <Route path="monitoring" element={<MonitoringGrowth />} />
           <Route path="immunization" element={<ImmunizationManage />} />
-          <Route path="information" element={<Information />} />
+          <Route path="information" element={<Information />} /> */}
         </Route>
       </Route>
 
-      <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+      {/* <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
         <Route path="/admin" element={<DashboardLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="users" element={<ManageUsers />} />

@@ -8,10 +8,13 @@ import { AuthProvider } from "./context/AuthContext";
 import { ChildProvider } from "./context/ChildContext";
 
 import { seedDummyData, resetDummyData } from './utils/seedDummy'
+import { seedPuskesmasDummy, resetPuskesmasDummy } from './utils/seedPuskesmasDummy'
 
 if (import.meta.env.DEV) {
   seedDummyData()
-  window.resetDummyData = resetDummyData // untuk dipanggil dari Console
+  seedPuskesmasDummy()
+  window.resetDummyData = resetDummyData
+  window.resetPuskesmasDummy = resetPuskesmasDummy
 }
 
 createRoot(document.getElementById("root")).render(
