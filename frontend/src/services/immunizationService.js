@@ -40,3 +40,16 @@ export async function deleteImmunization(id) {
   if (!USE_MOCK) return api.delete(`/immunizations/${id}`)
   write(read().filter((i) => i.id !== id))
 }
+
+// Cek apakah ada jadwal lain di tanggal, jam, dan lokasi yang sama
+export function findConflict(list, data, ignoreId = null) {
+  return (
+    list.find(
+      (i) =>
+        i.id !== ignoreId &&
+        i.date === data.date &&
+        (i.time || '') === (data.time || '') &&
+        i.location.trim().toLowerCase() === data.location.trim().toLowerCase(),
+    ) || null
+  )
+}

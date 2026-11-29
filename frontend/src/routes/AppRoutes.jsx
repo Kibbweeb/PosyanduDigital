@@ -21,7 +21,7 @@ import Immunization from "../pages/user/Immunization";
 import PuskesmasDashboard from "../pages/puskesmas/Dashboard";
 import MonitoringGrowth from "../pages/puskesmas/MonitoringGrowth";
 import MonitoringDetail from '../pages/puskesmas/MonitoringDetail'
-// import ImmunizationManage from "../pages/puskesmas/ImmunizationManage";
+import ImmunizationManage from "../pages/puskesmas/ImmunizationManage";
 // import Information from "../pages/puskesmas/Information";
 
 // import AdminDashboard from "../pages/admin/Dashboard";
@@ -65,8 +65,8 @@ export default function AppRoutes() {
           <Route index element={<PuskesmasDashboard />} />
           <Route path="monitoring" element={<MonitoringGrowth />} />
           <Route path="monitoring/:childId" element={<MonitoringDetail />} />
-          {/* <Route path="immunization" element={<ImmunizationManage />} />
-          <Route path="information" element={<Information />} /> */}
+          <Route path="immunization" element={<ImmunizationManage />} />
+          {/* <Route path="information" element={<Information />} /> */}
         </Route>
       </Route>
 
